@@ -23,9 +23,9 @@ import numpy as np
 
 ALGORITHMS = ["etc_known_theoretical", "etc_free_theoretical", "adar_ucb", "uniinf"]
 CASES = [
-    ("assumption_validation", "S_df1p5_mu2", "Positive Student-t", 100),
-    ("assumption_controls", "C_df1p5_negative", "Matched negative control", 30),
-    ("rebuttal", "R1", "Essential rare spike", 30),
+    ("assumption_validation", "Z_a3_s100", "Scaled Pareto vs zero", 100),
+    ("assumption_validation", "S_df1p5_mu2", "Student-t (df=1.5)", 100),
+    ("assumption_validation", "B_p0p01_b5_a50", "Rare bonus", 100),
 ]
 HORIZON = 100000
 

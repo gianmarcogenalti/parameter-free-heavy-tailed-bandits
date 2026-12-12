@@ -4,34 +4,33 @@ Repository: https://github.com/gianmarcogenalti/parameter-free-heavy-tailed-band
 
 ## Essential paper comparison
 
-The paper reports just three comparisons at T=100,000: positive-location
-Student-t arms with df=1.5, their matched negative-location control, and the
-original essential rare-spike example R1. The first is a screened example with
-100 fresh validation repetitions; the other two have 30 repetitions each.
-All theoretical constants are retained. The complete historical campaigns,
-including instances where ETC loses, remain available below.
+The paper's short experiment appendix reports three representative rebuttal
+cases at T=100,000: scaled Pareto versus zero, infinite-variance Student-t,
+and rare bonuses. Each uses 100 fresh validation repetitions from the original
+screened-and-frozen campaign and retains the theoretical constants. The complete
+historical campaigns and controls remain available below.
 
-Rebuild the paper figure from the saved numerical summaries without running
-simulations:
+Rebuild the figure from saved summaries without running simulations:
 
 ```bash
 python -m analysis.paper_figure
 ```
 
 This writes `results/paper/essential_comparison.pdf` and an evidence manifest.
-If local run-level CSVs are present, the script also checks the plotted summaries
-against those records. Large raw trajectories, local environments, and third-party
-reference PDFs are excluded from the code repository; the historical numerical
-summaries, configurations, source fingerprints, and reports are retained.
+When local run-level CSVs are present, the script also checks plotted means,
+standard deviations, and intervals against those records. Large raw trajectories,
+local environments, and reference PDFs are excluded from the code repository;
+historical summaries, configurations, source fingerprints, and reports are retained.
 
-To rerun only these cases with the original seeds, repetition counts, and
-constants, use the three focused configurations (each uses a fresh output directory):
+Rerun just the three appendix cases with their original seeds and constants:
 
 ```bash
-python -m experiments.run --config configs/paper_positive.json
-python -m experiments.run --config configs/paper_control.json
-python -m experiments.run --config configs/paper_rare_spike.json
+python -m experiments.run --config configs/paper_rebuttal.json
 ```
+
+The focused configuration writes to a fresh output directory. Earlier focused
+configurations remain available for the positive Student-t case, its matched
+negative control, and the original essential rare-spike example.
 
 A small NumPy/SciPy/Matplotlib campaign implementing both AdaR-ETC calibrations,
 AdaR-UCB, and uniINF from the PDFs in `references/`. The mathematical choices,
