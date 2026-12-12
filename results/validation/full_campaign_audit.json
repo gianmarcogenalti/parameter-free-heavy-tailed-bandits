@@ -1,0 +1,9 @@
+{
+  "runs_audited": 4320,
+  "individual_pulls": 174960000,
+  "numerical_warnings": 0,
+  "failures": 0,
+  "source_and_pdf_hashes_match": true,
+  "all_raw_arrays_match_counts_and_gap_decomposition": true,
+  "all_horizons_complete": true
+}

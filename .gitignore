@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.matplotlib/
+tmp/
+*.pyc
+.DS_Store
+*.log
+results/**/raw/
+results/**/runs.csv
+results/**/*.png
+references/*.pdf

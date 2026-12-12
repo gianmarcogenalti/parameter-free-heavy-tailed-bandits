@@ -1,0 +1,5 @@
+# Versions used for the delivered experiments (Python 3.11.4, macOS arm64).
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.2
+pytest==9.1.1

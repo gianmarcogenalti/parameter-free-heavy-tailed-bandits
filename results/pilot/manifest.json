@@ -1,0 +1,515 @@
+{
+  "configuration": {
+    "description": "Pilot campaign; all nine instances and all four mandatory algorithms.",
+    "algorithms": [
+      {
+        "id": "etc_known_theoretical",
+        "type": "adar_etc_known",
+        "label": "AdaR-ETC known epsilon (theoretical)",
+        "calibration": "theoretical",
+        "parameters": {
+          "tie_break": "first"
+        }
+      },
+      {
+        "id": "etc_free_theoretical",
+        "type": "adar_etc_free",
+        "label": "AdaR-ETC order-free (theoretical)",
+        "calibration": "theoretical",
+        "parameters": {
+          "tie_break": "first"
+        }
+      },
+      {
+        "id": "adar_ucb",
+        "type": "adar_ucb",
+        "label": "AdaR-UCB",
+        "parameters": {
+          "c": 5.82842712474619,
+          "confidence_multiplier": 10.0,
+          "delta_power": 3.0,
+          "residual_tolerance": 1e-09,
+          "tie_break": "first"
+        }
+      },
+      {
+        "id": "uniinf",
+        "type": "uniinf",
+        "label": "uniINF",
+        "parameters": {
+          "initial_s": 4.0,
+          "threshold_divisor": 4.0,
+          "xtol": 1e-12,
+          "rtol": 1e-12,
+          "maxiter": 100,
+          "optimality_tolerance": 1e-09
+        }
+      }
+    ],
+    "etc_calibrations": {
+      "theoretical": {
+        "block_coefficient": 8.0,
+        "budget_multiplier": 1.0
+      },
+      "practical": {
+        "block_coefficient": 1.0,
+        "budget_multiplier": 0.5
+      }
+    },
+    "instances": [
+      {
+        "id": "P1",
+        "group": "pareto",
+        "label": "Finite variance vs constant",
+        "short_label": "Finite variance vs constant",
+        "epsilon": 1,
+        "arms": [
+          {
+            "family": "pareto",
+            "shape": 3,
+            "scale": 1.0,
+            "shift": 0.0
+          },
+          {
+            "family": "deterministic",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "P2",
+        "group": "pareto",
+        "label": "Infinite variance vs constant",
+        "short_label": "Infinite variance vs constant",
+        "epsilon": 0.4,
+        "arms": [
+          {
+            "family": "pareto",
+            "shape": 1.5,
+            "scale": 1.0,
+            "shift": 0.0
+          },
+          {
+            "family": "deterministic",
+            "value": 2.5
+          }
+        ]
+      },
+      {
+        "id": "P3",
+        "group": "pareto",
+        "label": "Positive Pareto vs zero",
+        "short_label": "Positive Pareto vs zero",
+        "epsilon": 1,
+        "arms": [
+          {
+            "family": "pareto",
+            "shape": 3,
+            "scale": 1.0,
+            "shift": 0.0
+          },
+          {
+            "family": "deterministic",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "id": "S1",
+        "group": "student_t",
+        "label": "Infinite variance (df=1.5)",
+        "short_label": "Infinite variance (df=1.5)",
+        "epsilon": 0.4,
+        "arms": [
+          {
+            "family": "student_t",
+            "df": 1.5,
+            "location": 0.25,
+            "scale": 1.0
+          },
+          {
+            "family": "student_t",
+            "df": 1.5,
+            "location": 0,
+            "scale": 1.0
+          }
+        ]
+      },
+      {
+        "id": "S2",
+        "group": "student_t",
+        "label": "Finite variance (df=3)",
+        "short_label": "Finite variance (df=3)",
+        "epsilon": 1,
+        "arms": [
+          {
+            "family": "student_t",
+            "df": 3,
+            "location": 0.25,
+            "scale": 1.0
+          },
+          {
+            "family": "student_t",
+            "df": 3,
+            "location": 0,
+            "scale": 1.0
+          }
+        ]
+      },
+      {
+        "id": "R1",
+        "group": "rare_spike",
+        "label": "Optimal rare positive spike",
+        "short_label": "Optimal rare positive spike",
+        "epsilon": 1,
+        "arms": [
+          {
+            "family": "rare_spike",
+            "p": 0.01,
+            "spike_value": 150,
+            "background_value": 0.0
+          },
+          {
+            "family": "deterministic",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "R2",
+        "group": "rare_spike",
+        "label": "Suboptimal rare positive spike",
+        "short_label": "Suboptimal rare positive spike",
+        "epsilon": 1,
+        "arms": [
+          {
+            "family": "deterministic",
+            "value": 1
+          },
+          {
+            "family": "rare_spike",
+            "p": 0.01,
+            "spike_value": 50,
+            "background_value": 0.0
+          }
+        ]
+      },
+      {
+        "id": "C1",
+        "group": "control",
+        "label": "Negative-location Student-t",
+        "short_label": "Negative-location Student-t",
+        "epsilon": 1,
+        "arms": [
+          {
+            "family": "student_t",
+            "df": 3,
+            "location": -0.25,
+            "scale": 1.0
+          },
+          {
+            "family": "student_t",
+            "df": 3,
+            "location": -0.5,
+            "scale": 1.0
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "group": "control",
+        "label": "Nonpositive reward support",
+        "short_label": "Nonpositive reward support",
+        "epsilon": 1,
+        "arms": [
+          {
+            "family": "deterministic",
+            "value": -1
+          },
+          {
+            "family": "rare_spike",
+            "p": 0.01,
+            "spike_value": -150,
+            "background_value": 0.0
+          }
+        ]
+      }
+    ],
+    "horizons": [
+      2000,
+      10000
+    ],
+    "repetitions": 6,
+    "base_seed": 20261027,
+    "output_directory": "results/pilot",
+    "save_rewards": false,
+    "execution": {
+      "workers": 2
+    },
+    "plotting": {
+      "enabled": true,
+      "dpi": 240,
+      "loglog": false,
+      "trajectories": true,
+      "trajectory_points": 200,
+      "diagnostic_instances": [
+        "P3",
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  "source_sha256": {
+    "experiments/__init__.py": "912d527f959c41ff831cc986ec616de3d46ea773f4034bd05bcf481431d4ba18",
+    "experiments/algorithms.py": "d817272be5275af4b5688a95bc58205faed153204ee9d3883444a271200b9f1b",
+    "experiments/distributions.py": "ff4145a17ddb5eee77a800ef96cb451599f3ddbbeb7ac9959355fff975ada908",
+    "experiments/plots.py": "0018dbcc1fafb1e33a4049021f96845638bd4174f6ba65386bb45ec4bf3f4a3e",
+    "experiments/run.py": "269a986abb516f521dd1d6020554a8b202b74f91e58f1713b3172e4c4b5923a3",
+    "references/adar_ucb_2024.pdf": "65eceb2cd402baa8c7f5b60d273a103fbd181cf6803a4b7f0d2f4092742fe5b6",
+    "references/our_paper.pdf": "21f2f6f092c8a3fbc012388a2fe862951609b0363dbd3a004fff7ee9f88c6e97",
+    "references/our_supplement.pdf": "3a0521b4c36b77a4de43cbd89f6391bd23e20589bca9b6a6ee36e6401f9fd637",
+    "references/uniinf_2025.pdf": "4ce58d959bf1766f4684650b4b85eafa92ce5f20ecd64138e11f9bfdfc4536e9"
+  },
+  "python": "3.11.4 (main, Jun 15 2023, 07:55:38) [Clang 14.0.3 (clang-1403.0.22.14.1)]",
+  "platform": "macOS-15.8.1-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "rng": "numpy.default_rng / PCG64 / SeedSequence; seed namespaces documented in IMPLEMENTATION_NOTES.md",
+  "instances": {
+    "P1": {
+      "distributions": [
+        {
+          "family": "pareto",
+          "parameters": {
+            "shape": 3,
+            "scale": 1.0,
+            "shift": 0.0
+          },
+          "mean": 1.5
+        },
+        {
+          "family": "deterministic",
+          "parameters": {
+            "value": 1
+          },
+          "mean": 1.0
+        }
+      ],
+      "tail_sign_assumption": {
+        "status": "violated",
+        "reason": "Optimal mean > 0 violates the tail-sign inequality at M=0."
+      },
+      "unique_optimal_arm": true
+    },
+    "P2": {
+      "distributions": [
+        {
+          "family": "pareto",
+          "parameters": {
+            "shape": 1.5,
+            "scale": 1.0,
+            "shift": 0.0
+          },
+          "mean": 3.0
+        },
+        {
+          "family": "deterministic",
+          "parameters": {
+            "value": 2.5
+          },
+          "mean": 2.5
+        }
+      ],
+      "tail_sign_assumption": {
+        "status": "violated",
+        "reason": "Optimal mean > 0 violates the tail-sign inequality at M=0."
+      },
+      "unique_optimal_arm": true
+    },
+    "P3": {
+      "distributions": [
+        {
+          "family": "pareto",
+          "parameters": {
+            "shape": 3,
+            "scale": 1.0,
+            "shift": 0.0
+          },
+          "mean": 1.5
+        },
+        {
+          "family": "deterministic",
+          "parameters": {
+            "value": 0
+          },
+          "mean": 0.0
+        }
+      ],
+      "tail_sign_assumption": {
+        "status": "violated",
+        "reason": "Optimal mean > 0 violates the tail-sign inequality at M=0."
+      },
+      "unique_optimal_arm": true
+    },
+    "S1": {
+      "distributions": [
+        {
+          "family": "student_t",
+          "parameters": {
+            "df": 1.5,
+            "location": 0.25,
+            "scale": 1.0
+          },
+          "mean": 0.25
+        },
+        {
+          "family": "student_t",
+          "parameters": {
+            "df": 1.5,
+            "location": 0,
+            "scale": 1.0
+          },
+          "mean": 0.0
+        }
+      ],
+      "tail_sign_assumption": {
+        "status": "violated",
+        "reason": "Optimal mean > 0 violates the tail-sign inequality at M=0."
+      },
+      "unique_optimal_arm": true
+    },
+    "S2": {
+      "distributions": [
+        {
+          "family": "student_t",
+          "parameters": {
+            "df": 3,
+            "location": 0.25,
+            "scale": 1.0
+          },
+          "mean": 0.25
+        },
+        {
+          "family": "student_t",
+          "parameters": {
+            "df": 3,
+            "location": 0,
+            "scale": 1.0
+          },
+          "mean": 0.0
+        }
+      ],
+      "tail_sign_assumption": {
+        "status": "violated",
+        "reason": "Optimal mean > 0 violates the tail-sign inequality at M=0."
+      },
+      "unique_optimal_arm": true
+    },
+    "R1": {
+      "distributions": [
+        {
+          "family": "rare_spike",
+          "parameters": {
+            "p": 0.01,
+            "spike_value": 150,
+            "background_value": 0.0
+          },
+          "mean": 1.5
+        },
+        {
+          "family": "deterministic",
+          "parameters": {
+            "value": 1
+          },
+          "mean": 1.0
+        }
+      ],
+      "tail_sign_assumption": {
+        "status": "violated",
+        "reason": "Optimal mean > 0 violates the tail-sign inequality at M=0."
+      },
+      "unique_optimal_arm": true
+    },
+    "R2": {
+      "distributions": [
+        {
+          "family": "deterministic",
+          "parameters": {
+            "value": 1
+          },
+          "mean": 1.0
+        },
+        {
+          "family": "rare_spike",
+          "parameters": {
+            "p": 0.01,
+            "spike_value": 50,
+            "background_value": 0.0
+          },
+          "mean": 0.5
+        }
+      ],
+      "tail_sign_assumption": {
+        "status": "violated",
+        "reason": "Optimal mean > 0 violates the tail-sign inequality at M=0."
+      },
+      "unique_optimal_arm": true
+    },
+    "C1": {
+      "distributions": [
+        {
+          "family": "student_t",
+          "parameters": {
+            "df": 3,
+            "location": -0.25,
+            "scale": 1.0
+          },
+          "mean": -0.25
+        },
+        {
+          "family": "student_t",
+          "parameters": {
+            "df": 3,
+            "location": -0.5,
+            "scale": 1.0
+          },
+          "mean": -0.5
+        }
+      ],
+      "tail_sign_assumption": {
+        "status": "established",
+        "reason": "Symmetric unimodal density shifted to nonpositive location has f(-x)>=f(x), x>0."
+      },
+      "unique_optimal_arm": true
+    },
+    "C2": {
+      "distributions": [
+        {
+          "family": "deterministic",
+          "parameters": {
+            "value": -1
+          },
+          "mean": -1.0
+        },
+        {
+          "family": "rare_spike",
+          "parameters": {
+            "p": 0.01,
+            "spike_value": -150,
+            "background_value": 0.0
+          },
+          "mean": -1.5
+        }
+      ],
+      "tail_sign_assumption": {
+        "status": "established",
+        "reason": "An optimal arm has nonpositive support."
+      },
+      "unique_optimal_arm": true
+    }
+  },
+  "fingerprint": "80f16030c7dc706b42c19aaa9d76f5bd77ef176c8e8ab5022c57ae7c03a74e6c"
+}

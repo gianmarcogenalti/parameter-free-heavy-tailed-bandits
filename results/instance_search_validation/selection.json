@@ -1,0 +1,37 @@
+{
+  "primary_instances": [
+    "Z_a3_s100",
+    "P_a3_b5",
+    "S_df3_mu5",
+    "S_df1p5_mu2",
+    "B_p0p01_b5_a50"
+  ],
+  "validation_base_seed": 20261115,
+  "repetitions": 100,
+  "horizons": [
+    2000,
+    10000,
+    50000,
+    100000
+  ],
+  "primary_horizon": 100000,
+  "primary_paired_contrasts": 20,
+  "family_alpha": 0.05,
+  "simultaneous_interval": "Two-sided Bonferroni approximate t intervals over both ETC variants against both competitors on all five primary instances at T=100000.",
+  "selection_rationale": {
+    "Z_a3_s100": "Moderate screened scale with a clean zero-arm mechanism; preserves the scale-1 loss in the full screening report.",
+    "P_a3_b5": "Smallest screened common offset with more than tenfold screening advantage over both competitors; pointwise-dominant optimal arm.",
+    "S_df3_mu5": "Finite-variance Student-t case passing all four screening intervals; positive mean gap 0.5.",
+    "S_df1p5_mu2": "Smallest screened positive location for infinite-variance Student-t passing all four intervals.",
+    "B_p0p01_b5_a50": "Genuine p=0.01 rare bonus with moderate background 5 and lower tested amplitude 50; background already identifies the optimum."
+  },
+  "frozen_config_sha256": {
+    "configs/assumption_validation.json": "69bf476fe5a4910bf2869b61801b9ce8e4680994a0b3102b7b1807234e74daf9",
+    "configs/assumption_controls.json": "ea8bffdbb10e70fd99822bfe25551717abf4b855dd1ef692e5161b7d20005dbb",
+    "configs/assumption_sensitivity.json": "561d03af00d5409d05f6024f5c732601404dfd100e4f9ef9e9572e388f180607"
+  },
+  "screen_ranking_sha256": {
+    "results/instance_screen/ranking.csv": "9cccae84ae933ea95d2f4f1c8dcb0db4467090c85e8b9756c1d84c007d965912",
+    "results/instance_screen_spikes/ranking.csv": "c0ca4fe4728ca64bd9e15bfbfa512b45c9c30e3ffb7b83bc11ac38dc8c91b351"
+  }
+}

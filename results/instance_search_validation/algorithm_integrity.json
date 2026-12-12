@@ -1,0 +1,27 @@
+{
+  "original_campaign": "results/rebuttal",
+  "algorithm_sources_unchanged": true,
+  "algorithm_parameters_unchanged": true,
+  "campaigns": {
+    "instance_screen": {
+      "all_original_source_and_reference_hashes_match": true,
+      "four_principal_algorithm_specs_match": true
+    },
+    "instance_screen_spikes": {
+      "all_original_source_and_reference_hashes_match": true,
+      "four_principal_algorithm_specs_match": true
+    },
+    "assumption_validation": {
+      "all_original_source_and_reference_hashes_match": true,
+      "four_principal_algorithm_specs_match": true
+    },
+    "assumption_controls": {
+      "all_original_source_and_reference_hashes_match": true,
+      "four_principal_algorithm_specs_match": true
+    },
+    "assumption_sensitivity": {
+      "all_original_source_and_reference_hashes_match": true,
+      "four_principal_algorithm_specs_match": true
+    }
+  }
+}

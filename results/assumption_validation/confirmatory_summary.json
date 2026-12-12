@@ -1,0 +1,11 @@
+{
+  "primary_horizon": 100000,
+  "repetitions": 100,
+  "family_size": 20,
+  "family_alpha": 0.05,
+  "critical_t": 3.102616799226479,
+  "confirmed_contrasts": 20,
+  "all_primary_contrasts_confirmed": true,
+  "method": "Paired mean-regret differences; two-sided Bonferroni approximate t intervals. Normal/t approximation across bounded finite-horizon regrets, not an exact distribution-free confidence guarantee.",
+  "analysis_source_sha256": "2000d2b6aba4dcd36f48f6ad708f4f618e8e31067b255a4dc71816c944a6eb55"
+}

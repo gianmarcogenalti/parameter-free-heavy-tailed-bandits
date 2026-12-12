@@ -1,0 +1,51 @@
+{
+  "paired_saved_runs_checked": 2000,
+  "epsilon_one_pairs_identical": 1600,
+  "epsilon_point_four_pairs_different": 400,
+  "independent_MoM_replays": 120,
+  "reference_schedule": "Exact integer roots for the polynomial budget; 70-digit decimal logarithm for B.",
+  "original_algorithm_and_reference_hashes_match": true,
+  "counterfactual_epsilon_only_change": [
+    {
+      "supplied_epsilon": 1,
+      "algorithm": "etc_known_theoretical",
+      "exploration_length": 3279,
+      "pull_counts": [
+        98361,
+        1639
+      ],
+      "final_regret": 819.5
+    },
+    {
+      "supplied_epsilon": 1,
+      "algorithm": "etc_free_theoretical",
+      "exploration_length": 3279,
+      "pull_counts": [
+        98361,
+        1639
+      ],
+      "final_regret": 819.5
+    },
+    {
+      "supplied_epsilon": 0.4,
+      "algorithm": "etc_known_theoretical",
+      "exploration_length": 9597,
+      "pull_counts": [
+        95202,
+        4798
+      ],
+      "final_regret": 2399.0
+    },
+    {
+      "supplied_epsilon": 0.4,
+      "algorithm": "etc_free_theoretical",
+      "exploration_length": 3279,
+      "pull_counts": [
+        98361,
+        1639
+      ],
+      "final_regret": 819.5
+    }
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,55 @@
+{
+  "campaigns": {
+    "instance_screen": {
+      "runs_audited": 1776,
+      "individual_observations": 53280000,
+      "warnings": 0,
+      "failures": 0,
+      "source_and_reference_hashes_match": true,
+      "raw_actions_counts_horizons_and_gap_decompositions_match": true
+    },
+    "instance_screen_spikes": {
+      "runs_audited": 720,
+      "individual_observations": 21600000,
+      "warnings": 0,
+      "failures": 0,
+      "source_and_reference_hashes_match": true,
+      "raw_actions_counts_horizons_and_gap_decompositions_match": true
+    },
+    "assumption_validation": {
+      "runs_audited": 8000,
+      "individual_observations": 324000000,
+      "warnings": 0,
+      "failures": 0,
+      "source_and_reference_hashes_match": true,
+      "raw_actions_counts_horizons_and_gap_decompositions_match": true
+    },
+    "assumption_controls": {
+      "runs_audited": 960,
+      "individual_observations": 38880000,
+      "warnings": 0,
+      "failures": 0,
+      "source_and_reference_hashes_match": true,
+      "raw_actions_counts_horizons_and_gap_decompositions_match": true
+    },
+    "assumption_sensitivity": {
+      "runs_audited": 600,
+      "individual_observations": 60000000,
+      "warnings": 0,
+      "failures": 0,
+      "source_and_reference_hashes_match": true,
+      "raw_actions_counts_horizons_and_gap_decompositions_match": true
+    }
+  },
+  "total_followup_runs": 12056,
+  "total_individual_observations": 497760000,
+  "primary_paired_contrasts_confirmed": 20,
+  "descriptive_pointwise_horizon_contrasts_favoring_etc": 80,
+  "tests_passed": 97,
+  "frozen_configs_and_rankings_unchanged": true,
+  "original_algorithms_and_principal_parameters_unchanged": true,
+  "analysis_source_sha256": "2000d2b6aba4dcd36f48f6ad708f4f618e8e31067b255a4dc71816c944a6eb55",
+  "figure_collection": "results/assumption_validation/figures/assumption_figures.pdf",
+  "figure_collection_sha256": "a292f4d4774d82f061bc06271e730c57be8fa611032c4d7b3e76c38a7fecff5d",
+  "pdf_pages_rendered_and_visually_checked": 6
+}

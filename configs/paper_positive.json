@@ -1,0 +1,102 @@
+{
+  "description": "Essential paper case S_df1p5_mu2; subset of assumption_validation, with original seeds and theoretical constants.",
+  "algorithms": [
+    {
+      "id": "etc_known_theoretical",
+      "type": "adar_etc_known",
+      "label": "AdaR-ETC known epsilon (theoretical)",
+      "calibration": "theoretical",
+      "parameters": {
+        "tie_break": "first"
+      }
+    },
+    {
+      "id": "etc_free_theoretical",
+      "type": "adar_etc_free",
+      "label": "AdaR-ETC order-free (theoretical)",
+      "calibration": "theoretical",
+      "parameters": {
+        "tie_break": "first"
+      }
+    },
+    {
+      "id": "adar_ucb",
+      "type": "adar_ucb",
+      "label": "AdaR-UCB",
+      "parameters": {
+        "c": 5.82842712474619,
+        "confidence_multiplier": 10.0,
+        "delta_power": 3.0,
+        "residual_tolerance": 1e-09,
+        "tie_break": "first"
+      }
+    },
+    {
+      "id": "uniinf",
+      "type": "uniinf",
+      "label": "uniINF",
+      "parameters": {
+        "initial_s": 4.0,
+        "threshold_divisor": 4.0,
+        "xtol": 1e-12,
+        "rtol": 1e-12,
+        "maxiter": 100,
+        "optimality_tolerance": 1e-09
+      }
+    }
+  ],
+  "etc_calibrations": {
+    "theoretical": {
+      "block_coefficient": 8.0,
+      "budget_multiplier": 1.0
+    },
+    "practical": {
+      "block_coefficient": 1.0,
+      "budget_multiplier": 0.5
+    }
+  },
+  "instances": [
+    {
+      "id": "S_df1p5_mu2",
+      "group": "student_t",
+      "label": "Student-t df=1.5, best mean=2",
+      "short_label": "Student-t df=1.5, means 2/1.5",
+      "epsilon": 0.4,
+      "arms": [
+        {
+          "family": "student_t",
+          "df": 1.5,
+          "location": 2,
+          "scale": 1
+        },
+        {
+          "family": "student_t",
+          "df": 1.5,
+          "location": 1.5,
+          "scale": 1
+        }
+      ],
+      "search_design": "Location sweep with fixed gap 0.5 and fixed scale; negative location is an assumption-satisfying control."
+    }
+  ],
+  "horizons": [
+    100000
+  ],
+  "repetitions": 100,
+  "base_seed": 20261115,
+  "output_directory": "results/paper_positive_rerun",
+  "save_rewards": false,
+  "execution": {
+    "workers": 6
+  },
+  "plotting": {
+    "enabled": true,
+    "dpi": 240,
+    "loglog": false,
+    "trajectories": true,
+    "trajectory_points": 200,
+    "diagnostic_instances": [
+      "S_df1p5_mu2"
+    ]
+  }
+}

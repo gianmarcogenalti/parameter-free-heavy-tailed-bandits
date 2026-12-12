@@ -1,0 +1,11 @@
+{
+  "instance": "Z_a3_s100",
+  "horizon": 100000,
+  "uniform_probability": 0.5,
+  "S_squared_multiplier_per_skipped_optimal_pull": 1.0027143405118952,
+  "optimal_pulls_required_for_threshold_to_reach_scale": 2887,
+  "expected_zero_pulls_during_this_uniform_stage_without_horizon_censoring": 2887,
+  "etc_exploration_length": 3279,
+  "etc_zero_pulls": 1639,
+  "interpretation": "The zero reward leaves the cumulative loss and S unchanged. Before any Pareto reward can be retained, probabilities remain uniform and every Pareto pull multiplies S^2 by the stated factor. Finite-horizon censoring is not included in the stage expectation; at this T the expected stage length is much smaller than T."
+}

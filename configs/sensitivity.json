@@ -1,0 +1,253 @@
+{
+  "description": "Secondary sensitivity analysis: explicitly named theoretical and practical ETC calibrations.",
+  "algorithms": [
+    {
+      "id": "etc_known_theoretical",
+      "type": "adar_etc_known",
+      "label": "AdaR-ETC known epsilon (theoretical)",
+      "calibration": "theoretical",
+      "parameters": {
+        "tie_break": "first"
+      }
+    },
+    {
+      "id": "etc_free_theoretical",
+      "type": "adar_etc_free",
+      "label": "AdaR-ETC order-free (theoretical)",
+      "calibration": "theoretical",
+      "parameters": {
+        "tie_break": "first"
+      }
+    },
+    {
+      "id": "etc_known_practical",
+      "type": "adar_etc_known",
+      "label": "AdaR-ETC known epsilon (practical)",
+      "calibration": "practical",
+      "parameters": {
+        "tie_break": "first"
+      }
+    },
+    {
+      "id": "etc_free_practical",
+      "type": "adar_etc_free",
+      "label": "AdaR-ETC order-free (practical)",
+      "calibration": "practical",
+      "parameters": {
+        "tie_break": "first"
+      }
+    }
+  ],
+  "etc_calibrations": {
+    "theoretical": {
+      "block_coefficient": 8.0,
+      "budget_multiplier": 1.0
+    },
+    "practical": {
+      "block_coefficient": 1.0,
+      "budget_multiplier": 0.5
+    }
+  },
+  "instances": [
+    {
+      "id": "P1",
+      "group": "pareto",
+      "label": "Finite variance vs constant",
+      "short_label": "Finite variance vs constant",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "pareto",
+          "shape": 3,
+          "scale": 1.0,
+          "shift": 0.0
+        },
+        {
+          "family": "deterministic",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "group": "pareto",
+      "label": "Infinite variance vs constant",
+      "short_label": "Infinite variance vs constant",
+      "epsilon": 0.4,
+      "arms": [
+        {
+          "family": "pareto",
+          "shape": 1.5,
+          "scale": 1.0,
+          "shift": 0.0
+        },
+        {
+          "family": "deterministic",
+          "value": 2.5
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "group": "pareto",
+      "label": "Positive Pareto vs zero",
+      "short_label": "Positive Pareto vs zero",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "pareto",
+          "shape": 3,
+          "scale": 1.0,
+          "shift": 0.0
+        },
+        {
+          "family": "deterministic",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "group": "student_t",
+      "label": "Infinite variance (df=1.5)",
+      "short_label": "Infinite variance (df=1.5)",
+      "epsilon": 0.4,
+      "arms": [
+        {
+          "family": "student_t",
+          "df": 1.5,
+          "location": 0.25,
+          "scale": 1.0
+        },
+        {
+          "family": "student_t",
+          "df": 1.5,
+          "location": 0,
+          "scale": 1.0
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "group": "student_t",
+      "label": "Finite variance (df=3)",
+      "short_label": "Finite variance (df=3)",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "student_t",
+          "df": 3,
+          "location": 0.25,
+          "scale": 1.0
+        },
+        {
+          "family": "student_t",
+          "df": 3,
+          "location": 0,
+          "scale": 1.0
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "group": "rare_spike",
+      "label": "Optimal rare positive spike",
+      "short_label": "Optimal rare positive spike",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.01,
+          "spike_value": 150,
+          "background_value": 0.0
+        },
+        {
+          "family": "deterministic",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "group": "rare_spike",
+      "label": "Suboptimal rare positive spike",
+      "short_label": "Suboptimal rare positive spike",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "deterministic",
+          "value": 1
+        },
+        {
+          "family": "rare_spike",
+          "p": 0.01,
+          "spike_value": 50,
+          "background_value": 0.0
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "group": "control",
+      "label": "Negative-location Student-t",
+      "short_label": "Negative-location Student-t",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "student_t",
+          "df": 3,
+          "location": -0.25,
+          "scale": 1.0
+        },
+        {
+          "family": "student_t",
+          "df": 3,
+          "location": -0.5,
+          "scale": 1.0
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "group": "control",
+      "label": "Nonpositive reward support",
+      "short_label": "Nonpositive reward support",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "deterministic",
+          "value": -1
+        },
+        {
+          "family": "rare_spike",
+          "p": 0.01,
+          "spike_value": -150,
+          "background_value": 0.0
+        }
+      ]
+    }
+  ],
+  "horizons": [
+    2000,
+    10000
+  ],
+  "repetitions": 6,
+  "base_seed": 20261027,
+  "output_directory": "results/sensitivity",
+  "save_rewards": false,
+  "execution": {
+    "workers": 2
+  },
+  "plotting": {
+    "enabled": true,
+    "dpi": 240,
+    "loglog": false,
+    "trajectories": true,
+    "trajectory_points": 200,
+    "diagnostic_instances": [
+      "P3",
+      "R1",
+      "R2"
+    ]
+  }
+}

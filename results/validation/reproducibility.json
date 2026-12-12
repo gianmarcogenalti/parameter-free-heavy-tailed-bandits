@@ -1,0 +1,8 @@
+{
+  "serial_vs_two_workers_runs_compared": 144,
+  "action_arrays_identical": true,
+  "regret_arrays_identical": true,
+  "seeds_diagnostics_counts_identical": true,
+  "resume_completed_checkpoints": 144,
+  "resume_new_jobs": 0
+}

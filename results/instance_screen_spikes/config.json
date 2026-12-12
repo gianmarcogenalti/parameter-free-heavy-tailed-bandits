@@ -1,0 +1,383 @@
+{
+  "description": "Exploratory screening extension, declared after first screen but before generating these data; all cases retained.",
+  "algorithms": [
+    {
+      "id": "etc_known_theoretical",
+      "type": "adar_etc_known",
+      "label": "AdaR-ETC known epsilon (theoretical)",
+      "calibration": "theoretical",
+      "parameters": {
+        "tie_break": "first"
+      }
+    },
+    {
+      "id": "etc_free_theoretical",
+      "type": "adar_etc_free",
+      "label": "AdaR-ETC order-free (theoretical)",
+      "calibration": "theoretical",
+      "parameters": {
+        "tie_break": "first"
+      }
+    },
+    {
+      "id": "adar_ucb",
+      "type": "adar_ucb",
+      "label": "AdaR-UCB",
+      "parameters": {
+        "c": 5.82842712474619,
+        "confidence_multiplier": 10.0,
+        "delta_power": 3.0,
+        "residual_tolerance": 1e-09,
+        "tie_break": "first"
+      }
+    },
+    {
+      "id": "uniinf",
+      "type": "uniinf",
+      "label": "uniINF",
+      "parameters": {
+        "initial_s": 4.0,
+        "threshold_divisor": 4.0,
+        "xtol": 1e-12,
+        "rtol": 1e-12,
+        "maxiter": 100,
+        "optimality_tolerance": 1e-09
+      }
+    }
+  ],
+  "etc_calibrations": {
+    "theoretical": {
+      "block_coefficient": 8.0,
+      "budget_multiplier": 1.0
+    },
+    "practical": {
+      "block_coefficient": 1.0,
+      "budget_multiplier": 0.5
+    }
+  },
+  "instances": [
+    {
+      "id": "F_p0p6_b0",
+      "group": "rare_spike",
+      "label": "Frequent spikes p=0.6, offset=0",
+      "short_label": "Frequent spikes p=0.6, offset=0",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.6,
+          "spike_value": 4,
+          "background_value": 0
+        },
+        {
+          "family": "deterministic",
+          "value": 2.0
+        }
+      ],
+      "search_design": "Common two-point event model, not rare at this p; fixed mean gap 0.4. Tests modal reward above the constant."
+    },
+    {
+      "id": "F_p0p6_b2",
+      "group": "rare_spike",
+      "label": "Frequent spikes p=0.6, offset=2",
+      "short_label": "Frequent spikes p=0.6, offset=2",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.6,
+          "spike_value": 6,
+          "background_value": 2
+        },
+        {
+          "family": "deterministic",
+          "value": 4.0
+        }
+      ],
+      "search_design": "Common two-point event model, not rare at this p; fixed mean gap 0.4. Tests modal reward above the constant."
+    },
+    {
+      "id": "F_p0p6_b10",
+      "group": "rare_spike",
+      "label": "Frequent spikes p=0.6, offset=10",
+      "short_label": "Frequent spikes p=0.6, offset=10",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.6,
+          "spike_value": 14,
+          "background_value": 10
+        },
+        {
+          "family": "deterministic",
+          "value": 12.0
+        }
+      ],
+      "search_design": "Common two-point event model, not rare at this p; fixed mean gap 0.4. Tests modal reward above the constant."
+    },
+    {
+      "id": "F_p0p8_b0",
+      "group": "rare_spike",
+      "label": "Frequent spikes p=0.8, offset=0",
+      "short_label": "Frequent spikes p=0.8, offset=0",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.8,
+          "spike_value": 4,
+          "background_value": 0
+        },
+        {
+          "family": "deterministic",
+          "value": 2.8000000000000003
+        }
+      ],
+      "search_design": "Common two-point event model, not rare at this p; fixed mean gap 0.4. Tests modal reward above the constant."
+    },
+    {
+      "id": "F_p0p8_b2",
+      "group": "rare_spike",
+      "label": "Frequent spikes p=0.8, offset=2",
+      "short_label": "Frequent spikes p=0.8, offset=2",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.8,
+          "spike_value": 6,
+          "background_value": 2
+        },
+        {
+          "family": "deterministic",
+          "value": 4.800000000000001
+        }
+      ],
+      "search_design": "Common two-point event model, not rare at this p; fixed mean gap 0.4. Tests modal reward above the constant."
+    },
+    {
+      "id": "F_p0p8_b10",
+      "group": "rare_spike",
+      "label": "Frequent spikes p=0.8, offset=10",
+      "short_label": "Frequent spikes p=0.8, offset=10",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.8,
+          "spike_value": 14,
+          "background_value": 10
+        },
+        {
+          "family": "deterministic",
+          "value": 12.8
+        }
+      ],
+      "search_design": "Common two-point event model, not rare at this p; fixed mean gap 0.4. Tests modal reward above the constant."
+    },
+    {
+      "id": "F_p0p9_b0",
+      "group": "rare_spike",
+      "label": "Frequent spikes p=0.9, offset=0",
+      "short_label": "Frequent spikes p=0.9, offset=0",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.9,
+          "spike_value": 4,
+          "background_value": 0
+        },
+        {
+          "family": "deterministic",
+          "value": 3.2
+        }
+      ],
+      "search_design": "Common two-point event model, not rare at this p; fixed mean gap 0.4. Tests modal reward above the constant."
+    },
+    {
+      "id": "F_p0p9_b2",
+      "group": "rare_spike",
+      "label": "Frequent spikes p=0.9, offset=2",
+      "short_label": "Frequent spikes p=0.9, offset=2",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.9,
+          "spike_value": 6,
+          "background_value": 2
+        },
+        {
+          "family": "deterministic",
+          "value": 5.2
+        }
+      ],
+      "search_design": "Common two-point event model, not rare at this p; fixed mean gap 0.4. Tests modal reward above the constant."
+    },
+    {
+      "id": "F_p0p9_b10",
+      "group": "rare_spike",
+      "label": "Frequent spikes p=0.9, offset=10",
+      "short_label": "Frequent spikes p=0.9, offset=10",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.9,
+          "spike_value": 14,
+          "background_value": 10
+        },
+        {
+          "family": "deterministic",
+          "value": 13.2
+        }
+      ],
+      "search_design": "Common two-point event model, not rare at this p; fixed mean gap 0.4. Tests modal reward above the constant."
+    },
+    {
+      "id": "B_p0p01_b2_a50",
+      "group": "rare_spike",
+      "label": "Rare positive bonus, baseline=2, amplitude=50",
+      "short_label": "Rare bonus b=2, A=50",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.01,
+          "spike_value": 52,
+          "background_value": 2
+        },
+        {
+          "family": "deterministic",
+          "value": 1.5
+        }
+      ],
+      "search_design": "Genuinely rare positive bonuses. The ordinary background already identifies the optimal arm; unlike original R1 the rare event is not essential for identification."
+    },
+    {
+      "id": "B_p0p01_b2_a150",
+      "group": "rare_spike",
+      "label": "Rare positive bonus, baseline=2, amplitude=150",
+      "short_label": "Rare bonus b=2, A=150",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.01,
+          "spike_value": 152,
+          "background_value": 2
+        },
+        {
+          "family": "deterministic",
+          "value": 1.5
+        }
+      ],
+      "search_design": "Genuinely rare positive bonuses. The ordinary background already identifies the optimal arm; unlike original R1 the rare event is not essential for identification."
+    },
+    {
+      "id": "B_p0p01_b5_a50",
+      "group": "rare_spike",
+      "label": "Rare positive bonus, baseline=5, amplitude=50",
+      "short_label": "Rare bonus b=5, A=50",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.01,
+          "spike_value": 55,
+          "background_value": 5
+        },
+        {
+          "family": "deterministic",
+          "value": 4.5
+        }
+      ],
+      "search_design": "Genuinely rare positive bonuses. The ordinary background already identifies the optimal arm; unlike original R1 the rare event is not essential for identification."
+    },
+    {
+      "id": "B_p0p01_b5_a150",
+      "group": "rare_spike",
+      "label": "Rare positive bonus, baseline=5, amplitude=150",
+      "short_label": "Rare bonus b=5, A=150",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.01,
+          "spike_value": 155,
+          "background_value": 5
+        },
+        {
+          "family": "deterministic",
+          "value": 4.5
+        }
+      ],
+      "search_design": "Genuinely rare positive bonuses. The ordinary background already identifies the optimal arm; unlike original R1 the rare event is not essential for identification."
+    },
+    {
+      "id": "B_p0p01_b10_a50",
+      "group": "rare_spike",
+      "label": "Rare positive bonus, baseline=10, amplitude=50",
+      "short_label": "Rare bonus b=10, A=50",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.01,
+          "spike_value": 60,
+          "background_value": 10
+        },
+        {
+          "family": "deterministic",
+          "value": 9.5
+        }
+      ],
+      "search_design": "Genuinely rare positive bonuses. The ordinary background already identifies the optimal arm; unlike original R1 the rare event is not essential for identification."
+    },
+    {
+      "id": "B_p0p01_b10_a150",
+      "group": "rare_spike",
+      "label": "Rare positive bonus, baseline=10, amplitude=150",
+      "short_label": "Rare bonus b=10, A=150",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.01,
+          "spike_value": 160,
+          "background_value": 10
+        },
+        {
+          "family": "deterministic",
+          "value": 9.5
+        }
+      ],
+      "search_design": "Genuinely rare positive bonuses. The ordinary background already identifies the optimal arm; unlike original R1 the rare event is not essential for identification."
+    }
+  ],
+  "horizons": [
+    10000,
+    50000
+  ],
+  "repetitions": 6,
+  "base_seed": 20261029,
+  "output_directory": "results/instance_screen_spikes",
+  "save_rewards": false,
+  "execution": {
+    "workers": 4
+  },
+  "plotting": {
+    "enabled": false,
+    "dpi": 240,
+    "loglog": false,
+    "trajectories": false,
+    "trajectory_points": 200,
+    "diagnostic_instances": [
+      "P3",
+      "R1",
+      "R2"
+    ]
+  }
+}

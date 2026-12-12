@@ -1,0 +1,191 @@
+{
+  "description": "Frozen targeted validation after fully retained exploratory screens. Fresh seeds; exact theoretical algorithms; five selected fixed distributions.",
+  "algorithms": [
+    {
+      "id": "etc_known_theoretical",
+      "type": "adar_etc_known",
+      "label": "AdaR-ETC known epsilon (theoretical)",
+      "calibration": "theoretical",
+      "parameters": {
+        "tie_break": "first"
+      }
+    },
+    {
+      "id": "etc_free_theoretical",
+      "type": "adar_etc_free",
+      "label": "AdaR-ETC order-free (theoretical)",
+      "calibration": "theoretical",
+      "parameters": {
+        "tie_break": "first"
+      }
+    },
+    {
+      "id": "adar_ucb",
+      "type": "adar_ucb",
+      "label": "AdaR-UCB",
+      "parameters": {
+        "c": 5.82842712474619,
+        "confidence_multiplier": 10.0,
+        "delta_power": 3.0,
+        "residual_tolerance": 1e-09,
+        "tie_break": "first"
+      }
+    },
+    {
+      "id": "uniinf",
+      "type": "uniinf",
+      "label": "uniINF",
+      "parameters": {
+        "initial_s": 4.0,
+        "threshold_divisor": 4.0,
+        "xtol": 1e-12,
+        "rtol": 1e-12,
+        "maxiter": 100,
+        "optimality_tolerance": 1e-09
+      }
+    }
+  ],
+  "etc_calibrations": {
+    "theoretical": {
+      "block_coefficient": 8.0,
+      "budget_multiplier": 1.0
+    },
+    "practical": {
+      "block_coefficient": 1.0,
+      "budget_multiplier": 0.5
+    }
+  },
+  "instances": [
+    {
+      "id": "Z_a3_s100",
+      "group": "pareto",
+      "label": "Pareto a=3, scale=100 vs zero",
+      "short_label": "Pareto scale 100 vs zero",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "pareto",
+          "shape": 3,
+          "scale": 100,
+          "shift": 0
+        },
+        {
+          "family": "deterministic",
+          "value": 0
+        }
+      ],
+      "search_design": "Scale sweep; zero-arm forced-exploration trap and uniINF scale adaptation."
+    },
+    {
+      "id": "P_a3_b5",
+      "group": "pareto",
+      "label": "Pareto a=3, common shift=5",
+      "short_label": "Pareto plus common offset 5",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "pareto",
+          "shape": 3,
+          "scale": 1,
+          "shift": 5
+        },
+        {
+          "family": "deterministic",
+          "value": 6
+        }
+      ],
+      "search_design": "Common translation preserves the reward gaps; positive optimal means violate tail sign."
+    },
+    {
+      "id": "S_df3_mu5",
+      "group": "student_t",
+      "label": "Student-t df=3, best mean=5",
+      "short_label": "Student-t df=3, means 5/4.5",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "student_t",
+          "df": 3,
+          "location": 5,
+          "scale": 1
+        },
+        {
+          "family": "student_t",
+          "df": 3,
+          "location": 4.5,
+          "scale": 1
+        }
+      ],
+      "search_design": "Location sweep with fixed gap 0.5 and fixed scale; negative location is an assumption-satisfying control."
+    },
+    {
+      "id": "S_df1p5_mu2",
+      "group": "student_t",
+      "label": "Student-t df=1.5, best mean=2",
+      "short_label": "Student-t df=1.5, means 2/1.5",
+      "epsilon": 0.4,
+      "arms": [
+        {
+          "family": "student_t",
+          "df": 1.5,
+          "location": 2,
+          "scale": 1
+        },
+        {
+          "family": "student_t",
+          "df": 1.5,
+          "location": 1.5,
+          "scale": 1
+        }
+      ],
+      "search_design": "Location sweep with fixed gap 0.5 and fixed scale; negative location is an assumption-satisfying control."
+    },
+    {
+      "id": "B_p0p01_b5_a50",
+      "group": "rare_spike",
+      "label": "Rare positive bonus, baseline=5, amplitude=50",
+      "short_label": "Rare bonus: 5 or 55 vs 4.5",
+      "epsilon": 1,
+      "arms": [
+        {
+          "family": "rare_spike",
+          "p": 0.01,
+          "spike_value": 55,
+          "background_value": 5
+        },
+        {
+          "family": "deterministic",
+          "value": 4.5
+        }
+      ],
+      "search_design": "Genuinely rare positive bonuses. The ordinary background already identifies the optimal arm; unlike original R1 the rare event is not essential for identification."
+    }
+  ],
+  "horizons": [
+    2000,
+    10000,
+    50000,
+    100000
+  ],
+  "repetitions": 100,
+  "base_seed": 20261115,
+  "output_directory": "results/assumption_validation",
+  "save_rewards": false,
+  "execution": {
+    "workers": 6
+  },
+  "plotting": {
+    "enabled": true,
+    "dpi": 240,
+    "loglog": false,
+    "trajectories": true,
+    "trajectory_points": 200,
+    "diagnostic_instances": [
+      "Z_a3_s100",
+      "P_a3_b5",
+      "S_df3_mu5",
+      "S_df1p5_mu2",
+      "B_p0p01_b5_a50"
+    ]
+  }
+}
