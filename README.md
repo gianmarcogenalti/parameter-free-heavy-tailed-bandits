@@ -1,5 +1,8 @@
 # Parameter-free heavy-tailed bandit experiments
 
+This repository contains the experimental code and results for
+**Parameter-Free Heavy-Tailed Bandits**, published at **AAAI 2027**.
+
 Repository: https://github.com/gianmarcogenalti/parameter-free-heavy-tailed-bandits
 
 ## Essential paper comparison
